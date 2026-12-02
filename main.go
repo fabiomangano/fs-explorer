@@ -16,6 +16,10 @@ func main() {
 		os.Exit(1)
 	}
 	for _, entry := range entries {
-		fmt.Fprintln(os.Stdout, entry.Name())
+		name := entry.Name()
+		if entry.IsDir() {
+			name += "/"
+		}
+		fmt.Fprintln(os.Stdout, name)
 	}
 }
